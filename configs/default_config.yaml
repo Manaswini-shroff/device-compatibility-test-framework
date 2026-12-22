@@ -1,0 +1,46 @@
+##############################################################################
+# Device Compatibility Test Framework — Default Configuration
+##############################################################################
+
+framework:
+  # Execute test plugins in parallel (using ThreadPoolExecutor).
+  parallel: true
+  # Maximum concurrent worker threads for parallel execution.
+  max_workers: 4
+  # Timeout per individual test case in seconds.
+  timeout_per_test: 30
+  # Logging verbosity: DEBUG, INFO, WARNING, ERROR.
+  log_level: INFO
+
+test_suites:
+  full:
+    plugins:
+      - driver_validation
+      - usb_compatibility
+      - display_test
+      - network_adapter
+      - storage_device
+  quick:
+    plugins:
+      - driver_validation
+      - network_adapter
+  hardware:
+    plugins:
+      - usb_compatibility
+      - display_test
+      - storage_device
+
+reports:
+  # Report formats to generate after each run.
+  formats:
+    - console
+    - html
+    - json
+  # Directory where report files are written.
+  output_dir: ./reports
+
+device_requirements:
+  # Minimum free disk space (GB) required on each partition.
+  min_free_disk_gb: 10
+  # List of driver display-name substrings that must be installed.
+  expected_drivers: []

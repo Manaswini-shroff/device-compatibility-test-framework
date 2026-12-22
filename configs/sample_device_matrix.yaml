@@ -1,0 +1,44 @@
+##############################################################################
+# Sample Device Compatibility Matrix
+#
+# Define target device configurations to validate against.  Each entry
+# describes a class of device (laptop, desktop, etc.) along with the
+# expected hardware, drivers, and test suites to run.
+##############################################################################
+
+device_matrix:
+  - name: "Standard Laptop"
+    os: "Windows 11"
+    min_ram_gb: 8
+    expected_drivers:
+      - "Intel(R) Wi-Fi"
+      - "NVIDIA GeForce"
+    suites:
+      - full
+
+  - name: "Desktop Workstation"
+    os: "Windows 11"
+    min_ram_gb: 16
+    expected_drivers:
+      - "Realtek PCIe"
+      - "AMD Radeon"
+    suites:
+      - full
+
+  - name: "Surface Tablet"
+    os: "Windows 11"
+    min_ram_gb: 8
+    expected_drivers:
+      - "Intel(R) Iris"
+      - "Marvell AVASTAR"
+    suites:
+      - quick
+
+  - name: "Server Node"
+    os: "Windows Server 2022"
+    min_ram_gb: 32
+    expected_drivers:
+      - "Mellanox ConnectX"
+      - "Intel(R) Ethernet"
+    suites:
+      - hardware
